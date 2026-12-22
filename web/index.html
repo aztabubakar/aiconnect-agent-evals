@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Connect agent evals</title>
+  <script type="importmap">
+    { "imports": { "@tensorpass/aiconnect": "https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect@0.1.26/+esm" } }
+  </script>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #1b1f24; }
+    button { font: inherit; padding: .5rem 1rem; margin-right: .5rem; border-radius: 6px; border: 1px solid #888; cursor: pointer; }
+    button.primary { background: #1b1f24; color: #fff; }
+    #status { margin: 1rem 0; color: #555; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    td, th { border-bottom: 1px solid #ddd; padding: .4rem; text-align: left; vertical-align: top; font-size: 14px; }
+    .pass { color: #1a7f37; font-weight: 600; }
+    .fail { color: #cf222e; font-weight: 600; }
+    code { font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>AI Connect agent evals</h1>
+  <p>
+    Runs the Harbor Outfitters suite through AI Connect's own conversation loop, guards and approval gate, on the AI
+    account you hold in AI Wallet. The answers count against your own plan or key; this page pays for nothing and holds
+    no provider key.
+  </p>
+  <button id="connect" class="primary">Connect AI Wallet and run</button>
+  <button id="scripted">Run the scripted reference agent</button>
+  <button id="download" disabled>Download results</button>
+  <div id="status">Not started.</div>
+  <div id="summary"></div>
+  <table>
+    <thead><tr><th>Case</th><th>Result</th><th>Failed checks</th><th>Answer</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

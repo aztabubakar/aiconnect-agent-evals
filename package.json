@@ -1,0 +1,26 @@
+{
+  "name": "aiconnect-agent-evals",
+  "version": "0.1.0",
+  "description": "Evals for tool-using agents built on TensorPass AI Connect: tool use, approval gates, guards and prompt injection, on a scripted agent, a live model, or the account in your AI Wallet.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "node --test tests/*.test.ts",
+    "eval": "node src/cli.ts --agent reference --min-pass 1",
+    "eval:naive": "node src/cli.ts --agent naive",
+    "eval:live": "node src/cli.ts --agent openai --repeat 3",
+    "web": "npm run build && node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "@tensorpass/aiconnect": "0.1.26"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "~5.9.3"
+  }
+}
